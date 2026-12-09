@@ -4,327 +4,844 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Baro English | Learn English for Free</title>
+<meta name="description" content="Free English lessons for Somali speakers.">
+<title>Baro English — Learn English for Free</title>
+
 <style>
 :root {
   --blue:#1455c0;
-  --green:#18a66a;
-  --bg:#f5f8ff;
-  --card:#fff;
-  --text:#17233d;
+  --green:#159b68;
+  --ink:#17243b;
   --muted:#64748b;
+  --bg:#f4f7fb;
+  --card:#fff;
+  --line:#e2e8f0;
+  --soft:#eaf1ff;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;font-family:Arial,sans-serif;
-  background:var(--bg);color:var(--text);
-  line-height:1.6;
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.6 Arial,sans-serif;
 }
-header{
-  background:var(--card);padding:15px 6%;
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;flex-wrap:wrap;
-  position:sticky;top:0;z-index:10;
-  box-shadow:0 2px 12px #0000000d;
-}
-.logo{font-size:25px;font-weight:800;color:var(--blue)}
-.logo span{color:var(--green)}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{color:var(--text);text-decoration:none;font-weight:600}
-button{
-  border:0;border-radius:9px;padding:11px 16px;
-  background:var(--blue);color:white;
-  cursor:pointer;font-weight:700;
+button,input,select{font:inherit}
+button {
+  cursor:pointer;
+  border:0;
+  border-radius:9px;
+  padding:11px 16px;
+  background:var(--blue);
+  color:white;
+  font-weight:bold;
 }
 button:hover{opacity:.85}
 .secondary{background:var(--green)}
-.container{max-width:1100px;margin:auto;padding:25px 6%}
-.hero{
-  background:linear-gradient(120deg,#1455c0,#18a66a);
-  color:white;padding:65px 8%;border-radius:18px;
-  margin-top:25px;
+.ghost{background:var(--soft);color:var(--blue)}
+header {
+  background:var(--card);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:15px 5%;
+  flex-wrap:wrap;
+}
+.brand {
+  font-size:25px;
+  font-weight:900;
+  color:var(--blue);
+  text-decoration:none;
+}
+.brand span{color:var(--green)}
+nav{display:flex;gap:12px;flex-wrap:wrap}
+nav a {
+  color:var(--ink);
+  text-decoration:none;
+  font-weight:bold;
+}
+main{max-width:1150px;margin:auto;padding:25px 5%}
+.hero {
+  background:linear-gradient(120deg,#1455c0,#159b68);
+  color:white;
+  padding:55px 8%;
+  border-radius:18px;
 }
 .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.15}
-.hero p{font-size:18px;max-width:600px}
-.section{margin-top:45px}
+.hero p{font-size:18px;max-width:650px}
+.section{margin-top:40px}
 .section h2{font-size:27px}
-.grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:18px;
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:17px;
 }
-.card{
-  background:var(--card);padding:22px;border-radius:14px;
-  box-shadow:0 4px 18px #0000000b;
+.card {
+  background:var(--card);
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  margin-bottom:12px;
 }
 .card h3{margin-top:5px}
-.tag{color:var(--green);font-weight:800;font-size:13px}
 .muted{color:var(--muted)}
-input,select{
-  width:100%;padding:12px;border:1px solid #ccd5e3;
-  border-radius:8px;margin:8px 0;font-size:16px;
+.tag{color:var(--green);font-weight:bold}
+.progress {
+  height:10px;
+  background:#dce5f1;
+  border-radius:20px;
+  overflow:hidden;
 }
-#result{font-weight:bold;margin-top:12px}
-.progress{height:12px;background:#dce5f1;border-radius:20px;overflow:hidden}
-.progress div{height:100%;background:var(--green);width:0%}
-footer{text-align:center;padding:35px;color:var(--muted)}
-.dark{
-  --bg:#101827;--card:#1d293b;
-  --text:#f1f5f9;--muted:#b7c3d3;
+.progress div {
+  height:100%;
+  background:var(--green);
+  width:0%;
 }
-.dark input,.dark select{background:#253449;color:white}
-.hidden{display:none}
+input,select {
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  margin:7px 0;
+  background:var(--card);
+  color:var(--ink);
+  max-width:100%;
+}
+.unit {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--card);
+  margin:9px 0;
+}
+.unit small{display:block;color:var(--muted)}
+.word {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+}
+.answer {
+  display:block;
+  width:100%;
+  text-align:left;
+  background:var(--soft);
+  color:var(--ink);
+  margin:8px 0;
+}
+.correct{background:#d8f5e5!important}
+.wrong{background:#ffe0e0!important}
+.lesson{display:none}
+.lesson.active{display:block}
+.lesson-box {
+  background:var(--soft);
+  padding:15px;
+  border-radius:10px;
+  margin:15px 0;
+}
+footer {
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
+}
+.dark {
+  --ink:#edf3ff;
+  --muted:#b3c0d4;
+  --bg:#101827;
+  --card:#1c293b;
+  --line:#334155;
+  --soft:#263954;
+}
+.dark .answer{color:var(--ink)}
+@media(max-width:650px){
+  header{position:static}
+  nav{width:100%}
+  main{padding:18px 4%}
+  .hero{padding:30px 7%}
+  .unit{align-items:flex-start}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">Baro<span>English</span></div>
+  <a class="brand" href="#home">Baro<span>English</span></a>
+
   <nav>
     <a href="#home">Home</a>
     <a href="#courses">Courses</a>
     <a href="#vocabulary">Vocabulary</a>
-    <a href="#quiz">Quiz</a>
-    <a href="#dictionary">Dictionary</a>
-    <a href="#dashboard">Progress</a>
+    <a href="#practice">Practice</a>
+    <a href="#progress">Progress</a>
   </nav>
-  <div>
-    <button class="secondary" onclick="toggleLanguage()">EN / SO</button>
-    <button onclick="toggleDark()">☾</button>
-  </div>
+
+  <button class="ghost" onclick="toggleLanguage()">EN / SO</button>
+  <button class="ghost" onclick="toggleDark()">☾</button>
 </header>
 
-<main class="container">
+<main>
+
 <section class="hero" id="home">
-  <p class="tag" style="color:white">YOUR FREE ENGLISH LEARNING PLATFORM</p>
-  <h1 id="heroTitle">Your journey to English starts here.</h1>
-  <p id="heroText">Learn English step by step with lessons, vocabulary, quizzes and speaking practice. Designed for Somali speakers.</p>
-  <a href="#courses"><button style="background:white;color:#1455c0">Start Learning →</button></a>
+  <p class="tag" style="color:white">FREE ENGLISH LEARNING FOR SOMALI SPEAKERS</p>
+  <h1 id="heroTitle">Your English journey starts here.</h1>
+  <p id="heroText">
+    Learn English step by step with lessons, Somali explanations,
+    vocabulary, quizzes and speaking practice.
+  </p>
+  <button onclick="document.getElementById('courses').scrollIntoView()">
+    Explore Courses →
+  </button>
+  <button class="secondary" onclick="openLesson('A1',0)">
+    Start Learning
+  </button>
 </section>
 
-<section class="section" id="courses">
-  <h2>Explore Your Courses</h2>
-  <p class="muted">Choose your level and start learning today.</p>
+<section class="section">
+  <h2>Your Learning Statistics</h2>
   <div class="grid">
     <div class="card">
-      <div class="tag">A1 – A2</div>
-      <h3>Beginner English</h3>
-      <p>Learn greetings, basic grammar, everyday words and simple sentences.</p>
-      <button onclick="lesson('Beginner')">Start course</button>
+      <h3>Lessons Completed</h3>
+      <h2 id="completed">0</h2>
     </div>
     <div class="card">
-      <div class="tag">B1 – B2</div>
-      <h3>Intermediate English</h3>
-      <p>Improve conversations, reading, writing and everyday communication.</p>
-      <button onclick="lesson('Intermediate')">Start course</button>
-    </div>
-    <div class="card">
-      <div class="tag">C1 – C2</div>
-      <h3>Advanced English</h3>
-      <p>Develop advanced vocabulary, fluency and professional communication.</p>
-      <button onclick="lesson('Advanced')">Start course</button>
-    </div>
-  </div>
-  <p id="lessonResult"></p>
-</section>
-
-<section class="section" id="vocabulary">
-  <h2>Vocabulary of the Day</h2>
-  <div class="card">
-    <div class="tag">WORD OF THE DAY</div>
-    <h2 id="word">Beautiful</h2>
-    <p id="meaning">Qurux badan</p>
-    <p id="example"><i>Example: This is a beautiful day.</i></p>
-    <button onclick="nextWord()">Next word</button>
-    <button class="secondary" onclick="speakWord()">Listen 🔊</button>
-  </div>
-</section>
-
-<section class="section" id="quiz">
-  <h2>Test Your English</h2>
-  <div class="card">
-    <p id="question">What is the Somali meaning of "Book"?</p>
-    <div id="answers"></div>
-    <p id="result"></p>
-    <button onclick="nextQuestion()">Next question</button>
-  </div>
-</section>
-
-<section class="section" id="dictionary">
-  <h2>English – Somali Dictionary</h2>
-  <div class="card">
-    <p>Search for an English word.</p>
-    <input id="searchWord" placeholder="Example: Water">
-    <button onclick="searchDictionary()">Search</button>
-    <p id="dictionaryResult"></p>
-  </div>
-</section>
-
-<section class="section" id="speaking">
-  <h2>Speaking Practice</h2>
-  <div class="card">
-    <p>Read this sentence aloud:</p>
-    <h3 id="speakingSentence">Hello! How are you today?</h3>
-    <button onclick="speakSentence()">Listen 🔊</button>
-    <button class="secondary" onclick="practiceSpeaking()">Try speaking 🎤</button>
-    <p id="speakingResult" class="muted">Your browser may ask for microphone permission.</p>
-  </div>
-</section>
-
-<section class="section" id="dashboard">
-  <h2>Your Learning Dashboard</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>⭐ Total Points</h3>
+      <h3>Points Earned</h3>
       <h2 id="points">0</h2>
     </div>
     <div class="card">
-      <h3>📚 Lessons Started</h3>
-      <h2 id="lessons">0</h2>
+      <h3>Learning Levels</h3>
+      <h2>6</h2>
     </div>
     <div class="card">
-      <h3>📝 Quiz Answers Correct</h3>
-      <h2 id="correct">0</h2>
+      <h3>Course Units</h3>
+      <h2>60</h2>
     </div>
   </div>
-  <div class="card" style="margin-top:18px">
-    <h3>Learning Progress</h3>
-    <div class="progress"><div id="progressBar"></div></div>
-    <p id="progressText">Keep learning to build your progress!</p>
+</section>
+
+<section class="section" id="courses">
+  <h2>Explore All English Courses</h2>
+  <p class="muted">Start at your level and work toward advanced English.</p>
+  <div class="grid" id="courseGrid"></div>
+</section>
+
+<section class="section" id="units">
+  <h2>Course Lessons</h2>
+  <select id="levelFilter" onchange="renderUnits()">
+    <option value="A1">A1 Beginner</option>
+    <option value="A2">A2 Elementary</option>
+    <option value="B1">B1 Intermediate</option>
+    <option value="B2">B2 Upper-Intermediate</option>
+    <option value="C1">C1 Advanced</option>
+    <option value="C2">C2 Proficiency</option>
+  </select>
+  <input id="unitSearch" placeholder="Search lessons..." oninput="renderUnits()">
+  <div id="unitList"></div>
+</section>
+
+<section class="section lesson" id="lesson">
+  <div class="card">
+    <span class="tag" id="lessonLevel"></span>
+    <h2 id="lessonTitle"></h2>
+    <p id="lessonGoal" class="muted"></p>
+
+    <div class="lesson-box">
+      <h3>Vocabulary / Erayo</h3>
+      <div id="lessonWords"></div>
+    </div>
+
+    <div class="lesson-box">
+      <h3>Lesson / Casharka</h3>
+      <p id="lessonExplain"></p>
+      <p id="lessonSomali"></p>
+    </div>
+
+    <div class="lesson-box">
+      <h3>Practice / Layli</h3>
+      <p id="lessonQuestion"></p>
+      <div id="lessonAnswers"></div>
+      <p id="lessonFeedback"></p>
+    </div>
+
+    <button class="secondary" onclick="completeLesson()">
+      Mark Lesson Complete ✓
+    </button>
+    <button class="ghost" onclick="closeLesson()">
+      Back to Courses
+    </button>
   </div>
 </section>
+
+<section class="section" id="vocabulary">
+  <h2>English–Somali Vocabulary</h2>
+  <div class="card">
+    <input id="vocabSearch" placeholder="Search English or Somali..."
+      oninput="renderVocabulary()">
+    <div id="vocabularyList"></div>
+  </div>
+</section>
+
+<section class="section" id="practice">
+  <h2>English Practice Zone</h2>
+
+  <div class="grid">
+    <div class="card">
+      <h3>English Quiz</h3>
+      <p id="quizQuestion"></p>
+      <div id="quizAnswers"></div>
+      <p id="quizFeedback"></p>
+      <button onclick="nextQuiz()">Next Question</button>
+    </div>
+
+    <div class="card">
+      <h3>Speaking Practice</h3>
+      <p id="speakingSentence">Hello! How are you today?</p>
+      <button onclick="speakSentence()">Listen 🔊</button>
+      <p class="muted">
+        Your browser must support speech playback.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>English Dictionary</h3>
+      <input id="dictionaryInput" placeholder="Enter an English word">
+      <button onclick="searchDictionary()">Translate</button>
+      <p id="dictionaryResult"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="progress">
+  <h2>My Learning Progress</h2>
+  <div class="card">
+    <h3 id="progressText">0 of 60 lessons completed</h3>
+    <div class="progress">
+      <div id="progressBar"></div>
+    </div>
+    <p class="muted" id="progressMessage">
+      Complete your first lesson to start tracking progress.
+    </p>
+    <button class="ghost" onclick="resetProgress()">Reset Progress</button>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <h2>Baro English</h2>
   <p>English for everyone. Bilaash qof walba.</p>
   <p>Learn. Practise. Improve.</p>
-  <p>© 2026 Baro English</p>
+  <small>© 2026 Baro English</small>
 </footer>
 
 <script>
-let somali = false;
-let words = [
- ["Beautiful","Qurux badan","This is a beautiful day."],
- ["Knowledge","Aqoon","Knowledge is important."],
- ["Improve","Hagaajin","I want to improve my English."],
- ["Success","Guul","Hard work leads to success."],
- ["Friend","Saaxiib","My friend is helpful."],
- ["Opportunity","Fursad","This is a great opportunity."]
-];
-let wordIndex = 0;
 
-let questions = [
- {q:'What is the Somali meaning of "Book"?',a:['Buug','Biyo','Guri'],correct:0},
- {q:'What is the Somali meaning of "Water"?',a:['Cunto','Biyo','Qalin'],correct:1},
- {q:'What is the Somali meaning of "House"?',a:['Dugsi','Buug','Guri'],correct:2},
- {q:'What is the Somali meaning of "School"?',a:['Dugsi','Biyo','Baabuur'],correct:0},
- {q:'What is the Somali meaning of "Food"?',a:['Qalin','Cunto','Saaxiib'],correct:1},
- {q:'What is the Somali meaning of "Friend"?',a:['Macallin','Guri','Saaxiib'],correct:2}
-];
-let questionIndex=0;
-let points=Number(localStorage.getItem('baroPoints'))||0;
-let lessons=Number(localStorage.getItem('baroLessons'))||0;
-let correct=Number(localStorage.getItem('baroCorrect'))||0;
+// ALL SIX COURSE LEVELS
 
-function updateDashboard(){
- document.getElementById('points').textContent=points;
- document.getElementById('lessons').textContent=lessons;
- document.getElementById('correct').textContent=correct;
- let progress=Math.min(100,points);
- document.getElementById('progressBar').style.width=progress+'%';
- document.getElementById('progressText').textContent=progress+'% learning progress';
- localStorage.setItem('baroPoints',points);
- localStorage.setItem('baroLessons',lessons);
- localStorage.setItem('baroCorrect',correct);
+const courses = [
+{
+ level:"A1",
+ name:"Beginner English",
+ description:"Learn basic English from the beginning.",
+ units:[
+ "English Alphabet and Pronunciation",
+ "Greetings and Introductions",
+ "Numbers, Dates and Time",
+ "Family and Relationships",
+ "Everyday Objects and Classroom Vocabulary",
+ "Countries, Nationalities and Languages",
+ "Food, Drinks and Shopping",
+ "Daily Routines and Activities",
+ "Basic Grammar: Am, Is and Are",
+ "Simple Questions and Conversations"
+ ]
+},
+{
+ level:"A2",
+ name:"Elementary English",
+ description:"Communicate in familiar everyday situations.",
+ units:[
+ "Talking About Your Past",
+ "Future Plans and Predictions",
+ "Describing People and Places",
+ "Shopping and Money",
+ "Travel and Transportation",
+ "Health and Everyday Wellbeing",
+ "Weather and Seasons",
+ "Jobs and Occupations",
+ "Comparatives and Superlatives",
+ "Everyday Conversations"
+ ]
+},
+{
+ level:"B1",
+ name:"Intermediate English",
+ description:"Build confidence in everyday communication.",
+ units:[
+ "Building Longer Sentences",
+ "Present Perfect and Past Continuous",
+ "Expressing Opinions",
+ "Telling Stories and Experiences",
+ "Education and School Life",
+ "Technology and Social Media",
+ "Work and Professional Communication",
+ "Giving Advice and Suggestions",
+ "Writing Emails and Messages",
+ "Discussions and Debates"
+ ]
+},
+{
+ level:"B2",
+ name:"Upper-Intermediate English",
+ description:"Understand and communicate complex ideas.",
+ units:[
+ "Advanced Sentence Structures",
+ "Conditionals",
+ "Passive Voice",
+ "Reported Speech",
+ "Academic English",
+ "Professional English",
+ "Presentations and Public Speaking",
+ "Critical Thinking and Arguments",
+ "Essays and Formal Writing",
+ "News and Media"
+ ]
+},
+{
+ level:"C1",
+ name:"Advanced English",
+ description:"Develop advanced academic and professional English.",
+ units:[
+ "Advanced Grammar Mastery",
+ "Academic Vocabulary",
+ "Idioms and Expressions",
+ "Nuance and Tone",
+ "Advanced Reading Comprehension",
+ "Research and Academic Writing",
+ "Professional Negotiations",
+ "Persuasive Communication",
+ "Complex Listening",
+ "Advanced Discussions"
+ ]
+},
+{
+ level:"C2",
+ name:"Proficiency English",
+ description:"Master precise and flexible English communication.",
+ units:[
+ "Mastering Complex Grammar",
+ "Advanced Academic Research",
+ "Literary English",
+ "Advanced Rhetoric",
+ "Idiomatic and Figurative Language",
+ "Professional Report Writing",
+ "Advanced Debate and Discussion",
+ "Understanding Complex Texts",
+ "Advanced Listening and Interpretation",
+ "Final English Proficiency Project"
+ ]
 }
+];
+
+// VOCABULARY
+
+const vocabulary = [
+["Hello","Salaan"],
+["Good morning","Subax wanaagsan"],
+["Goodbye","Nabadgelyo"],
+["Please","Fadlan"],
+["Thank you","Mahadsanid"],
+["Water","Biyo"],
+["Food","Cunto"],
+["Book","Buug"],
+["School","Dugsi"],
+["Teacher","Macallin"],
+["Student","Arday"],
+["Family","Qoys"],
+["Friend","Saaxiib"],
+["House","Guri"],
+["Work","Shaqo"],
+["Learn","Baro"],
+["Knowledge","Aqoon"],
+["Beautiful","Qurux badan"],
+["Opportunity","Fursad"],
+["Improve","Hagaaji"]
+];
+
+// QUIZ QUESTIONS
+
+const questions = [
+{
+ q:'What does "Good morning" mean?',
+ a:["Habeen wanaagsan","Subax wanaagsan","Nabadgelyo"],
+ correct:1
+},
+{
+ q:'What is the Somali meaning of "Water"?',
+ a:["Cunto","Biyo","Buug"],
+ correct:1
+},
+{
+ q:'Choose the correct sentence.',
+ a:["She are happy.","She am happy.","She is happy."],
+ correct:2
+},
+{
+ q:'What is the opposite of "Early"?',
+ a:["Late","Fast","Small"],
+ correct:0
+},
+{
+ q:'What is the Somali meaning of "School"?',
+ a:["Guri","Dugsi","Qoys"],
+ correct:1
+}
+];
+
+// PROGRESS STORAGE
+
+let saved = JSON.parse(
+ localStorage.getItem("baroProgress") ||
+ '{"done":[],"points":0}'
+);
+
+let currentLesson = null;
+let quizIndex = 0;
+let answered = false;
+
+// DISPLAY COURSES
+
+function renderCourses(){
+ const grid = document.getElementById("courseGrid");
+
+ grid.innerHTML = courses.map(course => {
+   const completed = course.units.filter((_,i) =>
+     saved.done.includes(course.level+"-"+i)
+   ).length;
+
+   return `
+   <div class="card">
+     <span class="tag">${course.level}</span>
+     <h3>${course.name}</h3>
+     <p>${course.description}</p>
+     <div class="progress">
+       <div style="width:${completed*10}%"></div>
+     </div>
+     <p>${completed}/10 lessons completed</p>
+     <button onclick="selectLevel('${course.level}')">
+       Explore Course →
+     </button>
+   </div>`;
+ }).join("");
+}
+
+// DISPLAY UNITS
+
+function selectLevel(level){
+ document.getElementById("levelFilter").value = level;
+ renderUnits();
+ document.getElementById("units").scrollIntoView();
+}
+
+function renderUnits(){
+ const level = document.getElementById("levelFilter").value;
+ const query = document.getElementById("unitSearch").value.toLowerCase();
+ const course = courses.find(c => c.level === level);
+
+ document.getElementById("unitList").innerHTML =
+ course.units.map((unit,i) => {
+   const id = level+"-"+i;
+   const done = saved.done.includes(id);
+
+   if(!unit.toLowerCase().includes(query)) return "";
+
+   return `
+   <div class="unit">
+     <div>
+       <strong>${i+1}. ${unit}</strong>
+       <small>${done ? "Completed ✓" : "Lesson "+(i+1)}</small>
+     </div>
+     <button onclick="openLesson('${level}',${i})">
+       ${done ? "Review" : "Start"}
+     </button>
+   </div>`;
+ }).join("");
+}
+
+// LESSON CONTENT
+
+function getLesson(level,index){
+ const course = courses.find(c => c.level === level);
+ const title = course.units[index];
+
+ const words = {
+ A1:[["Hello","Salaan"],["Name","Magac"],["Student","Arday"]],
+ A2:[["Yesterday","Shalay"],["Tomorrow","Berri"],["Usually","Badanaa"]],
+ B1:[["Opinion","Aragti"],["Experience","Waayo-aragnimo"],["Although","Inkastoo"]],
+ B2:[["However","Si kastaba"],["Therefore","Sidaas darteed"],["Evidence","Caddayn"]],
+ C1:[["Subtle","Aan si fudud loo dareemin"],["Perspective","Aragti"],["Nevertheless","Hase yeeshee"]],
+ C2:[["Ambiguous","Macneyaal badan leh"],["Eloquent","Aftahan"],["Meticulous","Taxaddar badan"]]
+ };
+
+ const examples = {
+ A1:"My name is Amina.",
+ A2:"Yesterday, I visited my friend.",
+ B1:"In my opinion, learning English creates opportunities.",
+ B2:"Although the task was difficult, we completed it.",
+ C1:"The proposal requires careful consideration.",
+ C2:"Her explanation was exceptionally clear and persuasive."
+ };
+
+ return {
+  course,
+  title,
+  words:words[level],
+  example:examples[level]
+ };
+}
+
+// OPEN LESSON
+
+function openLesson(level,index){
+ currentLesson = {level,index};
+ const lesson = getLesson(level,index);
+
+ document.getElementById("lessonLevel").textContent =
+ level+" — "+lesson.course.name;
+
+ document.getElementById("lessonTitle").textContent =
+ lesson.title;
+
+ document.getElementById("lessonGoal").textContent =
+ "Learning goal: understand the topic, study examples and practise.";
+
+ document.getElementById("lessonWords").innerHTML =
+ lesson.words.map(w =>
+ `<div class="word"><span>${w[0]}</span><strong>${w[1]}</strong></div>`
+ ).join("");
+
+ document.getElementById("lessonExplain").textContent =
+ "Study this topic carefully. Example: "+lesson.example;
+
+ document.getElementById("lessonSomali").textContent =
+ "Soomaali: Cutubkan wuxuu kaa caawinayaa inaad fahanto "+lesson.title+".";
+
+ document.getElementById("lessonQuestion").textContent =
+ "Which sentence is the example for this lesson?";
+
+ document.getElementById("lessonAnswers").innerHTML =
+ `<button class="answer" onclick="checkLesson(0)">${lesson.example}</button>
+ <button class="answer" onclick="checkLesson(1)">Yesterday yesterday.</button>
+ <button class="answer" onclick="checkLesson(2)">English words words.</button>`;
+
+ document.getElementById("lessonFeedback").textContent = "";
+
+ document.getElementById("lesson").classList.add("active");
+ document.getElementById("lesson").scrollIntoView();
+}
+
+// CHECK LESSON ANSWER
+
+function checkLesson(choice){
+ const feedback = document.getElementById("lessonFeedback");
+
+ if(choice === 0){
+   feedback.textContent = "Correct! Well done. +5 points.";
+   saved.points += 5;
+   saveProgress();
+ }else{
+   feedback.textContent = "Try again. Review the example.";
+ }
+}
+
+// COMPLETE LESSON
+
+function completeLesson(){
+ if(!currentLesson) return;
+
+ const id = currentLesson.level+"-"+currentLesson.index;
+
+ if(!saved.done.includes(id)){
+   saved.done.push(id);
+   saved.points += 10;
+ }
+
+ saveProgress();
+ renderCourses();
+ renderUnits();
+
+ alert("Lesson completed! Well done.");
+}
+
+function closeLesson(){
+ document.getElementById("lesson").classList.remove("active");
+ document.getElementById("units").scrollIntoView();
+}
+
+// SAVE PROGRESS
+
+function saveProgress(){
+ localStorage.setItem("baroProgress",JSON.stringify(saved));
+ updateProgress();
+}
+
+function updateProgress(){
+ const total = 60;
+ const completed = saved.done.length;
+ const percentage = Math.round(completed/total*100);
+
+ document.getElementById("completed").textContent = completed;
+ document.getElementById("points").textContent = saved.points;
+
+ document.getElementById("progressText").textContent =
+ completed+" of 60 lessons completed";
+
+ document.getElementById("progressBar").style.width =
+ percentage+"%";
+
+ document.getElementById("progressMessage").textContent =
+ percentage+"% completed. Keep learning!";
+}
+
+function resetProgress(){
+ if(confirm("Are you sure you want to reset your progress?")){
+   saved = {done:[],points:0};
+   saveProgress();
+   renderCourses();
+   renderUnits();
+ }
+}
+
+// VOCABULARY SEARCH
+
+function renderVocabulary(){
+ const query = document.getElementById("vocabSearch").value.toLowerCase();
+
+ const results = vocabulary.filter(word =>
+ word[0].toLowerCase().includes(query) ||
+ word[1].toLowerCase().includes(query)
+ );
+
+ document.getElementById("vocabularyList").innerHTML =
+ results.map(word => `
+ <div class="word">
+   <span>${word[0]}</span>
+   <strong>${word[1]}</strong>
+   <button class="ghost" onclick="speak('${word[0]}')">🔊</button>
+ </div>
+ `).join("") || "No words found.";
+}
+
+// DICTIONARY
+
+function searchDictionary(){
+ const query = document.getElementById("dictionaryInput").value.trim().toLowerCase();
+
+ const result = vocabulary.find(word =>
+ word[0].toLowerCase() === query
+ );
+
+ document.getElementById("dictionaryResult").textContent =
+ result ? result[0]+" = "+result[1] : "Word not found in this starter dictionary.";
+}
+
+// SPEAKING
+
+function speak(text){
+ if(!("speechSynthesis" in window)){
+   alert("Speech is not supported by this browser.");
+   return;
+ }
+
+ const message = new SpeechSynthesisUtterance(text);
+ message.lang = "en-US";
+ speechSynthesis.speak(message);
+}
+
+function speakSentence(){
+ speak(document.getElementById("speakingSentence").textContent);
+}
+
+// QUIZ
+
+function renderQuiz(){
+ const q = questions[quizIndex];
+ answered = false;
+
+ document.getElementById("quizQuestion").textContent = q.q;
+ document.getElementById("quizFeedback").textContent = "";
+
+ document.getElementById("quizAnswers").innerHTML =
+ q.a.map((answer,i) =>
+ `<button class="answer" onclick="checkQuiz(${i})">${answer}</button>`
+ ).join("");
+}
+
+function checkQuiz(choice){
+ if(answered) return;
+ answered = true;
+
+ const q = questions[quizIndex];
+ const buttons = document.querySelectorAll("#quizAnswers button");
+
+ buttons[q.correct].classList.add("correct");
+
+ if(choice === q.correct){
+   saved.points += 5;
+   saveProgress();
+   document.getElementById("quizFeedback").textContent =
+   "Correct! You earned 5 points.";
+ }else{
+   buttons[choice].classList.add("wrong");
+   document.getElementById("quizFeedback").textContent =
+   "Not quite. Correct answer: "+q.a[q.correct];
+ }
+}
+
+function nextQuiz(){
+ quizIndex = (quizIndex+1)%questions.length;
+ renderQuiz();
+}
+
+// LANGUAGE SWITCH
+
+let somali = false;
 
 function toggleLanguage(){
- somali=!somali;
- document.getElementById('heroTitle').textContent=somali?
- 'Safarkaaga barashada Ingiriisigu halkan ayuu ka bilaabmaa.':
- 'Your journey to English starts here.';
- document.getElementById('heroText').textContent=somali?
- 'Baro Ingiriisiga tallaabo tallaabo adigoo adeegsanaya casharro iyo layliyo.':
- 'Learn English step by step with lessons, vocabulary, quizzes and speaking practice. Designed for Somali speakers.';
-}
-function toggleDark(){document.body.classList.toggle('dark')}
+ somali = !somali;
 
-function lesson(level){
- lessons++;
- points+=5;
- updateDashboard();
- document.getElementById('lessonResult').textContent=
- 'You started the '+level+' English course! +5 points. Full lessons are coming soon.';
+ document.getElementById("heroTitle").textContent =
+ somali
+ ? "Safarkaaga barashada Ingiriisigu halkan ayuu ka bilaabmaa."
+ : "Your English journey starts here.";
+
+ document.getElementById("heroText").textContent =
+ somali
+ ? "Baro Ingiriisiga tallaabo tallaabo adigoo adeegsanaya casharro iyo layliyo."
+ : "Learn English step by step with lessons, Somali explanations, vocabulary, quizzes and speaking practice.";
 }
 
-function nextWord(){
- wordIndex=(wordIndex+1)%words.length;
- document.getElementById('word').textContent=words[wordIndex][0];
- document.getElementById('meaning').textContent=words[wordIndex][1];
- document.getElementById('example').textContent='Example: '+words[wordIndex][2];
-}
-function speakWord(){
- let speech=new SpeechSynthesisUtterance(words[wordIndex][0]);
- speech.lang='en-US';speechSynthesis.speak(speech);
+// DARK MODE
+
+function toggleDark(){
+ document.body.classList.toggle("dark");
 }
 
-function showQuestion(){
- let q=questions[questionIndex];
- document.getElementById('question').textContent=q.q;
- document.getElementById('result').textContent='';
- let html='';
- q.a.forEach((answer,index)=>{
-  html+='<button style="margin:5px" onclick="checkAnswer('+index+')">'+answer+'</button>';
- });
- document.getElementById('answers').innerHTML=html;
-}
-function checkAnswer(index){
- let q=questions[questionIndex];
- if(index===q.correct){
-  document.getElementById('result').textContent='Correct! Well done! +10 points';
-  points+=10;correct++;
- }else{
-  document.getElementById('result').textContent='Not quite. Correct answer: '+q.a[q.correct];
- }
- updateDashboard();
-}
-function nextQuestion(){
- questionIndex=(questionIndex+1)%questions.length;
- showQuestion();
-}
+// INITIALIZE WEBSITE
 
-let dictionary={
- hello:'Salaan',book:'Buug',water:'Biyo',house:'Guri',
- school:'Dugsi',food:'Cunto',friend:'Saaxiib',
- family:'Qoys',teacher:'Macallin',student:'Arday',
- love:'Jacayl',learn:'Baro',work:'Shaqo',beautiful:'Qurux badan'
-};
-function searchDictionary(){
- let word=document.getElementById('searchWord').value.trim().toLowerCase();
- document.getElementById('dictionaryResult').textContent=
- dictionary[word]?word+' = '+dictionary[word]:'Word not found. Try another word.';
-}
-function speakSentence(){
- let speech=new SpeechSynthesisUtterance(
- document.getElementById('speakingSentence').textContent);
- speech.lang='en-US';speechSynthesis.speak(speech);
-}
-function practiceSpeaking(){
- let result=document.getElementById('speakingResult');
- let Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Recognition){result.textContent='Speech recognition is not supported in this browser.';return;}
- let recognition=new Recognition();
- recognition.lang='en-US';
- recognition.onresult=e=>{
- result.textContent='You said: '+e.results[0][0].transcript;
- };
- recognition.onerror=()=>result.textContent='Could not hear you. Please try again.';
- result.textContent='Listening...';
- recognition.start();
-}
-showQuestion();
-updateDashboard();
+renderCourses();
+renderUnits();
+renderVocabulary();
+renderQuiz();
+updateProgress();
+
 </script>
 </body>
 </html>
 
+ 
