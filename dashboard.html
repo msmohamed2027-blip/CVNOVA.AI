@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CVNova AI – Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fd;color:#0d1530;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;background:#fff;border-bottom:1px solid #e1e7f5}
+.logo{font-weight:800;font-size:21px;color:#0d1530;text-decoration:none}.logo b{color:#2f6bff}.sp{flex:1}
+.btn{display:inline-block;border:1px solid #e1e7f5;background:#fff;color:#0d1530;padding:9px 16px;border-radius:10px;cursor:pointer;font:inherit;text-decoration:none}
+.btn.p{background:linear-gradient(135deg,#2f6bff,#7c5cff);color:#fff;border:0}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+main{max-width:980px;margin:0 auto;padding:24px 16px}
+h1{margin:0 0 4px;font-size:26px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0}
+.card{background:#fff;border:1px solid #e1e7f5;border-radius:14px;padding:18px}
+.card small{color:#5b6785;display:block}.card b{font-size:24px}
+.badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#dcfce7;color:#166534}.badge.s{background:#ede9fe;color:#6d28d9}
+.cv{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #e1e7f5;flex-wrap:wrap}
+.cv:first-of-type{border-top:0}.cv .t{flex:1;min-width:160px}.cv small{color:#5b6785}
+.del{color:#dc2626}
+#err{color:#dc2626;margin-top:10px}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">CV<b>Nova AI</b></a><div class="sp"></div>
+ <a class="btn" href="builder.html">New CV</a><button class="btn" id="out">Log out</button></header>
+<main>
+ <h1 id="hi">Welcome</h1><div id="sub" style="color:#5b6785"></div>
+ <div class="g">
+  <div class="card"><small>Current plan</small><b id="plan">–</b> <span class="badge" id="pb"></span></div>
+  <div class="card"><small>CVs saved</small><b id="cnt">–</b></div>
+  <div class="card"><small>Plan limit</small><b id="lim">–</b></div>
+  <div class="card"><small>Upgrade</small><button class="btn p" id="up" disabled>Summit: coming soon</button>
+   <small style="margin-top:6px">Payments aren’t connected yet.</small></div>
+ </div>
+ <div class="card"><h2 style="margin:0 0 6px;font-size:18px">Your saved CVs</h2><div id="list">Loading…</div><div id="err" role="alert"></div></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const sb=supabase.createClient(CVNOVA.url,CVNOVA.anon);
+const $=s=>document.querySelector(s);
+const LIMIT={spark:'3 CVs',summit:'Unlimited'};
+$('#out').onclick=async()=>{await sb.auth.signOut();location='login.html'};
+async function load(){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){location='login.html';return}
+ const u=session.user;
+ const [p,c]=await Promise.all([
+  sb.from('profiles').select('full_name,plan').eq('id',u.id).single(),
+  sb.from('cvs').select('id,title,template,updated_at').order('updated_at',{ascending:false})]);
+ const plan=(p.data&&p.data.plan)||'spark';
+ $('#hi').textContent='Welcome, '+((p.data&&p.data.full_name)||u.email);
+ $('#sub').textContent=u.email;
+ $('#plan').textContent=plan==='summit'?'Summit':'Spark';
+ $('#pb').textContent=plan==='summit'?'PREMIUM':'FREE';$('#pb').className='badge'+(plan==='summit'?' s':'');
+ $('#lim').textContent=LIMIT[plan];
+ if(c.error){$('#err').textContent=c.error.message;$('#list').textContent='';return}
+ $('#cnt').textContent=c.data.length;
+ const list=$('#list');list.textContent='';
+ if(!c.data.length){list.textContent='No saved CVs yet. Open the builder and click “Save to account”.';return}
+ c.data.forEach(cv=>{
+  const row=document.createElement('div');row.className='cv';
+  const t=document.createElement('div');t.className='t';
+  const b=document.createElement('b');b.textContent=cv.title;
+  const s=document.createElement('small');s.textContent=cv.template+' · updated '+new Date(cv.updated_at).toLocaleDateString();
+  t.append(b,document.createElement('br'),s);
+  const open=document.createElement('a');open.className='btn';open.textContent='Open';open.href='builder.html?id='+cv.id;
+  const del=document.createElement('button');del.className='btn del';del.textContent='Delete';
+  del.onclick=async()=>{
+   if(!del.dataset.arm){del.dataset.arm=1;del.textContent='Tap again to delete';setTimeout(()=>{delete del.dataset.arm;del.textContent='Delete'},3000);return}
+   const {error}=await sb.from('cvs').delete().eq('id',cv.id);
+   if(error)$('#err').textContent=error.message;else load();
+  };
+  row.append(t,open,del);list.append(row);
+ });
+}
+load();
+</script>
+</body>
+</html>
