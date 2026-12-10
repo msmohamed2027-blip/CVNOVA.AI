@@ -93,6 +93,7 @@ input:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:-1px}
  <div class="logo">CV<b>Nova AI</b></div><div class="sp"></div>
  <button class="btn" id="reset">Reset</button>
  <button class="btn" id="sample">Load sample</button>
+  <button class="btn" id="cloud">Save to account</button>
  <button class="btn pri" onclick="window.print()">Download PDF</button>
 </header>
 <div class="tabs"><button class="btn on" data-t="edit">Edit</button><button class="btn" data-t="prev">Live preview</button></div>
@@ -204,5 +205,11 @@ function all(){renderForm();renderTpls();renderPreview()}
 addEventListener('resize',fit);
 all();
 </script>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+  ...the rest of the 3b code...
+</script>
 </body>
+</html>
 </html>
