@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CVNova AI – Log in</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(180deg,#0a1229,#0f1f4d);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0d1530;padding:16px}
+.box{background:#fff;border-radius:18px;padding:30px;width:100%;max-width:400px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.logo{font-weight:800;font-size:22px;color:#0d1530;text-decoration:none}.logo b{color:#2f6bff}
+h1{font-size:22px;margin:14px 0 6px}
+label{display:block;font-size:12px;color:#5b6785;margin:12px 0 4px}
+input{width:100%;padding:11px;border:1px solid #e1e7f5;border-radius:10px;font:inherit}
+input:focus{outline:2px solid #2f6bff;outline-offset:-1px}
+button.go{width:100%;margin-top:18px;padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#2f6bff,#7c5cff);color:#fff;font:600 15px inherit;font-family:inherit;cursor:pointer}
+button.go:disabled{opacity:.6}
+.lk{margin-top:16px;font-size:13px;text-align:center;color:#5b6785}
+.lk a{color:#2f6bff;cursor:pointer;margin:0 6px}
+#msg{margin-top:12px;font-size:13px;text-align:center}.err{color:#dc2626}.ok{color:#16a34a}
+</style>
+</head>
+<body>
+<div class="box">
+ <a class="logo" href="index.html">CV<b>Nova AI</b></a>
+ <h1 id="h">Log in</h1>
+ <form id="f">
+  <div id="nameW" hidden><label for="name">Full name</label><input id="name" type="text" autocomplete="name"></div>
+  <div id="emailW"><label for="email">Email</label><input id="email" type="email" autocomplete="email"></div>
+  <div id="pwW"><label for="pw">Password (min 8 characters)</label><input id="pw" type="password" minlength="8" autocomplete="current-password"></div>
+  <button class="go" id="go" type="submit">Log in</button>
+ </form>
+ <div id="msg" role="status"></div>
+ <div class="lk" id="links"><a data-m="login">Log in</a>|<a data-m="signup">Sign up</a>|<a data-m="reset">Forgot password?</a></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const sb=supabase.createClient(CVNOVA.url,CVNOVA.anon);
+const $=s=>document.querySelector(s);
+const base=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'')+'login.html';
+let mode='login';
+function say(t,ok){const m=$('#msg');m.textContent=t;m.className=ok?'ok':'err'}
+function setMode(m){
+ mode=m;
+ $('#h').textContent={login:'Log in',signup:'Create your account',reset:'Reset password',newpass:'Choose a new password'}[m];
+ $('#nameW').hidden=m!=='signup';$('#emailW').hidden=m==='newpass';$('#pwW').hidden=m==='reset';
+ $('#go').textContent={login:'Log in',signup:'Sign up',reset:'Send reset link',newpass:'Save password'}[m];
+ $('#links').hidden=m==='newpass';$('#msg').textContent='';
+}
+document.querySelectorAll('[data-m]').forEach(a=>a.onclick=()=>setMode(a.dataset.m));
+$('#f').onsubmit=async e=>{
+ e.preventDefault();
+ const em=$('#email').value.trim(),pw=$('#pw').value;
+ $('#go').disabled=true;say('Please wait…',true);
+ try{
+  if(mode==='signup'){
+   const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:$('#name').value.trim()},emailRedirectTo:base}});
+   if(error)throw error;
+   if(data.session){location='dashboard.html';return}
+   say('Account created. Check your email to confirm, then log in.',true);
+  }else if(mode==='login'){
+   const {error}=await sb.auth.signInWithPassword({email:em,password:pw});
+   if(error)throw error;location='dashboard.html';return;
+  }else if(mode==='reset'){
+   const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:base});
+   if(error)throw error;say('If that email has an account, a reset link is on its way.',true);
+  }else{
+   const {error}=await sb.auth.updateUser({password:pw});
+   if(error)throw error;say('Password updated. Taking you to your dashboard…',true);
+   setTimeout(()=>location='dashboard.html',1200);
+  }
+ }catch(err){say(err.message||'Something went wrong.')}
+ $('#go').disabled=false;
+};
+if(/type=recovery/.test(location.hash)){setMode('newpass')}
+else sb.auth.getSession().then(({data})=>{if(data.session)location='dashboard.html'});
+</script>
+</body>
+</html>
