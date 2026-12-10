@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CVNova AI – CV Builder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#0f172a;--mu:#64748b;--bd:#e2e8f0;--ac:#2563eb;--in:#f8fafc;--pu:#7c5cff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--card:#141b2e;--tx:#e8ecf6;--mu:#94a3b8;--bd:#25304a;--in:#0f1627;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1020;--card:#141b2e;--tx:#e8ecf6;--mu:#94a3b8;--bd:#25304a;--in:#0f1627;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.5px}.logo b{color:var(--ac)}
+.sp{flex:1}button,input,textarea{font:inherit}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:10px;cursor:pointer}
+.btn:hover{border-color:var(--ac)}.btn.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tabs{display:none;gap:6px;padding:10px 16px 0}.tabs button{flex:1}
+.on{background:var(--ac)!important;color:#fff!important;border-color:var(--ac)!important}
+main.app{display:grid;grid-template-columns:minmax(340px,440px) 1fr;gap:20px;padding:16px;max-width:1300px;margin:0 auto}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.card h2{margin:0 0 10px;font-size:15px}
+label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--in);color:var(--tx)}
+textarea{resize:vertical;min-height:70px}
+input:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:-1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{border:1px dashed var(--bd);border-radius:10px;padding:10px;margin-bottom:10px}
+.x{float:right;background:none;border:0;color:#dc2626;cursor:pointer;font-size:13px}
+.tg8{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tg8 .btn{padding:8px 6px;font-size:12px;text-align:center;line-height:1.3}
+.tg8 small{display:block;font-size:10px;font-weight:700;color:#16a34a}
+.tg8 .lk small{color:var(--pu)}.tg8 .on small{color:#fff}
+.tip{font-size:12px;color:var(--mu);margin:8px 0 0}
+.demo{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mu);margin:10px 0 0}
+.prev{position:sticky;top:64px;align-self:start}
+.wrap{width:100%;overflow:hidden;border-radius:10px;background:#cbd5e1}
+#cv{width:794px;min-height:1123px;background:#fff;color:#1e293b;transform-origin:top left;font:13px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#cv h1{margin:0;font-size:32px;line-height:1.1}
+#cv h3{margin:18px 0 6px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ac)}
+#cv .t{font-size:15px;margin-top:4px}
+#cv .ct{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px}
+#cv .hd{padding:34px 40px}
+#cv .cols{display:grid;padding:0 40px 40px;gap:30px}
+#cv main{display:flex;flex-direction:column}
+#cv .s-sum{order:-2}
+#cv .e{margin-bottom:10px}#cv .e b{display:block}#cv .e span{color:#64748b;font-size:12px}
+#cv .e p{margin:3px 0 0;white-space:pre-wrap}#cv .sm{white-space:pre-wrap;margin:0}
+#cv .tg{display:inline-block;padding:2px 9px;margin:0 4px 5px 0;border-radius:99px;background:color-mix(in srgb,var(--ac) 14%,#fff);font-size:12px}
+/* 1 Modern Professional (free) */
+.t-modern .hd{background:var(--ac);color:#fff}.t-modern .cols{grid-template-columns:1fr 210px;padding-top:6px}.t-modern aside{order:2}
+/* 2 Classic (free) */
+.t-classic{font-family:Georgia,"Times New Roman",serif!important}
+.t-classic .hd{text-align:center;border-bottom:3px double var(--ac)}.t-classic .ct{justify-content:center}
+.t-classic .cols{grid-template-columns:1fr}.t-classic aside{order:2}
+.t-classic h3{border-bottom:1px solid #cbd5e1;padding-bottom:3px}
+/* 3 Executive */
+.t-executive .hd{background:#0a1229;color:#fff;border-bottom:5px solid var(--ac)}.t-executive h1{font-family:Georgia,serif;letter-spacing:1px}
+.t-executive .cols{grid-template-columns:1fr 200px;padding-top:6px}.t-executive aside{order:2;border-left:1px solid #e2e8f0;padding-left:20px}
+.t-executive h3{color:#0a1229;border-bottom:2px solid var(--ac);padding-bottom:3px}
+/* 4 Minimalist */
+.t-minimal .hd{padding-bottom:10px}.t-minimal h1{font-weight:300;letter-spacing:1px}
+.t-minimal .cols{grid-template-columns:190px 1fr}.t-minimal h3{color:#334155}.t-minimal .tg{background:#f1f5f9}
+/* 5 Creative */
+.t-creative .hd{border-left:12px solid var(--ac);margin:30px 0 0}.t-creative h1{font-size:40px;color:var(--ac)}
+.t-creative .cols{grid-template-columns:210px 1fr;padding-top:10px}
+.t-creative aside{background:color-mix(in srgb,var(--ac) 10%,#fff);border-radius:16px;padding:6px 16px 16px;align-self:start}
+/* 6 Corporate */
+.t-corporate .hd{background:#eef2f7;border-bottom:4px solid var(--ac)}
+.t-corporate .cols{grid-template-columns:1fr 200px;padding-top:6px}.t-corporate aside{order:2}
+.t-corporate h3{border-left:4px solid var(--ac);padding-left:8px}
+/* 7 Student: skills first */
+.t-student .hd{padding-bottom:10px}.t-student .cols{grid-template-columns:1fr}.t-student aside{order:-1}
+.t-student h3{background:color-mix(in srgb,var(--ac) 12%,#fff);padding:4px 10px;border-radius:6px}
+/* 8 Graduate: education first */
+.t-graduate .hd{border-bottom:4px solid var(--ac)}.t-graduate .cols{grid-template-columns:1fr 200px;padding-top:6px}
+.t-graduate aside{order:2}.t-graduate .s-edu{order:-1}
+@media (max-width:860px){
+ main.app{grid-template-columns:1fr;padding:12px}.tabs{display:flex}
+ body[data-v="edit"] .prev{display:none}body[data-v="prev"] .panel{display:none}.prev{position:static}}
+@media print{
+ @page{size:A4;margin:0}
+ body{background:#fff}header.top,.tabs,.panel,.noprint{display:none!important}
+ main.app{display:block;padding:0;max-width:none}.prev{position:static;display:block!important}
+ .wrap{height:auto!important;background:none;border-radius:0}
+ #cv{transform:none!important;width:100%;min-height:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body data-v="edit">
+<header class="top">
+ <div class="logo">CV<b>Nova AI</b></div><div class="sp"></div>
+ <button class="btn" id="reset">Reset</button>
+ <button class="btn" id="sample">Load sample</button>
+ <button class="btn pri" onclick="window.print()">Download PDF</button>
+</header>
+<div class="tabs"><button class="btn on" data-t="edit">Edit</button><button class="btn" data-t="prev">Live preview</button></div>
+<main class="app">
+ <section class="panel" id="form"></section>
+ <section class="prev">
+  <div class="card noprint" style="margin-bottom:12px">
+   <h2>Templates <span style="font-weight:400;color:var(--mu);font-size:12px">· Spark: 2 free · Summit: all 8</span></h2>
+   <div class="tg8" id="tp"></div>
+   <div class="demo"><input type="checkbox" id="demo"><label for="demo" style="margin:0">Demo mode: unlock premium templates for testing</label>
+    <input type="color" id="acc" title="Accent colour" style="margin-left:auto;width:36px;height:30px;border:1px solid var(--bd);border-radius:8px;background:none;padding:2px"></div>
+   <p class="tip" id="msg">Click “Download PDF”, then choose “Save as PDF” as the destination.</p>
+  </div>
+  <div class="wrap" id="wrap"><div id="cv"></div></div>
+ </section>
+</main>
+<script>
+const KEY='cvnova-builder-v2';
+/* [id, name, isFree] – edit here to change which templates are free */
+const TPLS=[['modern','Modern Professional',1],['classic','Classic',1],['executive','Executive',0],['minimal','Minimalist',0],['creative','Creative',0],['corporate','Corporate',0],['student','Student',0],['graduate','Graduate',0]];
+const SAMPLE={tpl:'modern',accent:'#2563eb',demo:false,p:{name:'Amira Hassan',title:'Product Designer',email:'amira@example.com',phone:'+1 555 010 2030',location:'Minneapolis, MN',link:'amirahassan.design'},
+summary:'Product designer with 6+ years of experience turning complex problems into simple, accessible interfaces.',
+exp:[{role:'Senior Product Designer',company:'Northwind Labs',dates:'2021 – Present',desc:'Led redesign of the onboarding flow, lifting activation by 28%.\nMentored 3 junior designers.'},
+{role:'UX Designer',company:'Brightpath',dates:'2018 – 2021',desc:'Shipped 12 features across web and mobile.\nBuilt the company’s first design system.'}],
+edu:[{degree:'BA, Graphic Design',school:'University of Minnesota',dates:'2014 – 2018'}],
+skills:'Figma, Prototyping, User research, Design systems, Accessibility',
+langs:[{n:'English',l:'Native'},{n:'Arabic',l:'Fluent'}]};
+const BLANK={tpl:'modern',accent:'#2563eb',demo:false,p:{name:'',title:'',email:'',phone:'',location:'',link:''},summary:'',exp:[{role:'',company:'',dates:'',desc:''}],edu:[{degree:'',school:'',dates:''}],skills:'',langs:[{n:'',l:''}]};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S;
+try{const r=localStorage.getItem(KEY);S=r?JSON.parse(r):clone(SAMPLE)}catch(e){S=clone(SAMPLE)}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const isFree=id=>(TPLS.find(t=>t[0]===id)||[])[2];
+const allowed=id=>isFree(id)||S.demo;
+if(!allowed(S.tpl))S.tpl='modern';
+const inp=(p,l,v,t='text')=>`<label>${l}</label><input type="${t}" data-s="${p}" value="${esc(v)}">`;
+const area=(p,l,v,h)=>`<label>${l}</label><textarea data-s="${p}" ${h?`style="min-height:${h}px"`:''}>${esc(v)}</textarea>`;
+function renderForm(){
+ const p=S.p;
+ $('#form').innerHTML=`
+ <div class="card"><h2>Personal information</h2>
+  <div class="row">${inp('p.name','Full name',p.name)}${inp('p.title','Job title',p.title)}</div>
+  <div class="row">${inp('p.email','Email',p.email,'email')}${inp('p.phone','Phone',p.phone,'tel')}</div>
+  <div class="row">${inp('p.location','Location',p.location)}${inp('p.link','Website / LinkedIn',p.link)}</div></div>
+ <div class="card"><h2>Career summary</h2>${area('summary','A short pitch about you',S.summary,100)}</div>
+ <div class="card"><h2>Work experience</h2>${S.exp.map((e,i)=>`<div class="item"><button class="x" data-del="exp.${i}">Remove</button>
+  <div class="row">${inp(`exp.${i}.role`,'Role',e.role)}${inp(`exp.${i}.company`,'Company',e.company)}</div>
+  ${inp(`exp.${i}.dates`,'Dates',e.dates)}${area(`exp.${i}.desc`,'Achievements (one per line)',e.desc)}</div>`).join('')}
+  <button class="btn" data-add="exp">+ Add experience</button></div>
+ <div class="card"><h2>Education</h2>${S.edu.map((e,i)=>`<div class="item"><button class="x" data-del="edu.${i}">Remove</button>
+  ${inp(`edu.${i}.degree`,'Degree / course',e.degree)}<div class="row">${inp(`edu.${i}.school`,'School',e.school)}${inp(`edu.${i}.dates`,'Dates',e.dates)}</div></div>`).join('')}
+  <button class="btn" data-add="edu">+ Add education</button></div>
+ <div class="card"><h2>Skills</h2>${area('skills','Separate with commas',S.skills)}</div>
+ <div class="card"><h2>Languages</h2>${S.langs.map((e,i)=>`<div class="item"><button class="x" data-del="langs.${i}">Remove</button>
+  <div class="row">${inp(`langs.${i}.n`,'Language',e.n)}${inp(`langs.${i}.l`,'Level',e.l)}</div></div>`).join('')}
+  <button class="btn" data-add="langs">+ Add language</button></div>`;
+}
+function renderTpls(){
+ $('#tp').innerHTML=TPLS.map(t=>{const lk=!allowed(t[0]);
+  return `<button class="btn ${S.tpl===t[0]?'on':''} ${lk?'lk':''}" data-tpl="${t[0]}">${lk?'🔒 ':''}${t[1]}<small>${t[2]?'FREE':'PREMIUM'}</small></button>`}).join('');
+ $('#acc').value=S.accent;$('#demo').checked=!!S.demo;
+}
+function renderPreview(){
+ const p=S.p,cv=$('#cv');
+ cv.className='t-'+S.tpl;cv.style.setProperty('--ac',S.accent);
+ const ct=[p.email,p.phone,p.location,p.link].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');
+ const exp=S.exp.filter(e=>e.role||e.company||e.desc).map(e=>`<div class="e"><b>${esc(e.role)}${e.role&&e.company?' · ':''}${esc(e.company)}</b><span>${esc(e.dates)}</span><p>${esc(e.desc)}</p></div>`).join('');
+ const edu=S.edu.filter(e=>e.degree||e.school).map(e=>`<div class="e"><b>${esc(e.degree)}</b><span>${esc(e.school)}${e.school&&e.dates?' · ':''}${esc(e.dates)}</span></div>`).join('');
+ const sk=S.skills.split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<span class="tg">${esc(s)}</span>`).join('');
+ const lg=S.langs.filter(l=>l.n).map(l=>`<div class="e" style="margin-bottom:4px"><b style="display:inline">${esc(l.n)}</b> <span>${esc(l.l)}</span></div>`).join('');
+ cv.innerHTML=`<div class="hd"><h1>${esc(p.name)||'Your Name'}</h1><div class="t">${esc(p.title)}</div><div class="ct">${ct}</div></div>
+ <div class="cols"><main>${S.summary?`<div class="s-sum"><h3>Profile</h3><p class="sm">${esc(S.summary)}</p></div>`:''}${exp?`<div class="s-exp"><h3>Experience</h3>${exp}</div>`:''}${edu?`<div class="s-edu"><h3>Education</h3>${edu}</div>`:''}</main>
+ <aside>${sk?`<h3>Skills</h3>${sk}`:''}${lg?`<h3>Languages</h3>${lg}`:''}</aside></div>`;
+ fit();
+}
+function fit(){
+ const w=$('#wrap'),cv=$('#cv'),k=Math.min(1,w.clientWidth/794);
+ cv.style.transform=`scale(${k})`;w.style.height=(cv.offsetHeight*k)+'px';
+}
+function setPath(path,v){const a=path.split('.');let o=S;while(a.length>1)o=o[a.shift()];o[a[0]]=v}
+$('#form').addEventListener('input',e=>{const p=e.target.dataset.s;if(!p)return;setPath(p,e.target.value);save();renderPreview()});
+$('#form').addEventListener('click',e=>{
+ const a=e.target.dataset.add,d=e.target.dataset.del;
+ if(a)S[a].push(clone(BLANK[a][0]));
+ else if(d){const [k,i]=d.split('.');S[k].splice(+i,1)}else return;
+ save();renderForm();renderPreview();
+});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-tpl],[data-t]');if(!t)return;
+ if(t.dataset.tpl){
+  if(!allowed(t.dataset.tpl)){$('#msg').textContent='🔒 Premium template (Summit). Summit isn’t on sale yet. Tick “Demo mode” to preview it.';return}
+  S.tpl=t.dataset.tpl;$('#msg').textContent='Click “Download PDF”, then choose “Save as PDF” as the destination.';
+  save();renderTpls();renderPreview();
+ }
+ if(t.dataset.t){document.body.dataset.v=t.dataset.t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===t));setTimeout(fit,0)}
+});
+$('#demo').addEventListener('change',e=>{S.demo=e.target.checked;if(!allowed(S.tpl))S.tpl='modern';save();renderTpls();renderPreview()});
+$('#acc').addEventListener('input',e=>{S.accent=e.target.value;save();renderPreview()});
+$('#sample').onclick=()=>{S=clone(SAMPLE);save();all()};
+let rt;$('#reset').onclick=e=>{
+ const b=e.target;
+ if(b.dataset.arm){clearTimeout(rt);delete b.dataset.arm;b.textContent='Reset';S=clone(BLANK);save();all();return}
+ b.dataset.arm=1;b.textContent='Tap again to clear all';
+ rt=setTimeout(()=>{delete b.dataset.arm;b.textContent='Reset'},3000);
+};
+function all(){renderForm();renderTpls();renderPreview()}
+addEventListener('resize',fit);
+all();
+</script>
+</body>
+</html>
